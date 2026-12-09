@@ -1,0 +1,1 @@
+ALTER TABLE public.donations ADD COLUMN need_category text NOT NULL DEFAULT 'Other needs';

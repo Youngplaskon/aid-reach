@@ -1,0 +1,1 @@
+ALTER TABLE public.donations ADD COLUMN allocations jsonb NOT NULL DEFAULT '[]'::jsonb;
