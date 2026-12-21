@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import DonorIdentityFields, { emptyIdentity, identityPayload, type DonorIdentity } from "@/components/DonorIdentityFields";
+import CryptoWalletPanel from "@/components/CryptoWalletPanel";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -303,6 +304,7 @@ const Donate = () => {
           </Card>
 
           <div className="space-y-6">
+            <CryptoWalletPanel />
             <Card className="glass-card border-2 border-border/50">
               <CardContent className="p-6 space-y-3">
                 <ShieldCheck className="w-6 h-6 text-primary" />
