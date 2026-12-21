@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Heart, PlayCircle } from "lucide-react";
+import { Heart } from "lucide-react";
 import aidDistribution from "@/assets/gallery/aid-distribution.jpg";
 import reliefTruck from "@/assets/gallery/relief-truck.jpg";
 import waterStation from "@/assets/gallery/water-station.jpg";
