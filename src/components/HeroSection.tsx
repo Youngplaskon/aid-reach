@@ -40,10 +40,10 @@ const HeroSection = () => {
               <span className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-foreground">Humanity first · Relief with dignity</span>
             </div>
 
-            <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold text-foreground leading-[1.02] tracking-tight mb-7">
+            <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold text-foreground leading-[1.02] tracking-tight mb-7">
               When life is disrupted, <span className="gold-text">compassion can reach further.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-9 max-w-xl">
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-9 max-w-xl">
               Aid Reach connects people who want to help with humanitarian priorities facing families affected by conflict, displacement, and disaster — from essential food and clean water to medical care and safe shelter.
             </p>
 
