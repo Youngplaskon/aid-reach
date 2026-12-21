@@ -12,6 +12,27 @@ type Item = {
   role: string;
 };
 
+const demoTestimonials: Item[] = [
+  {
+    name: "Sample community supporter",
+    role: "DEMO — illustrative example",
+    location: "Sample content · not a real testimonial",
+    quote: "I wanted to support families facing difficult circumstances, but I also wanted to understand how to help. The information on the site made the different ways to contribute easier to follow.",
+  },
+  {
+    name: "Sample first-time donor",
+    role: "DEMO — illustrative example",
+    location: "Sample content · not a real testimonial",
+    quote: "Even a small contribution can be a meaningful way to stand with people going through a hard time. I appreciate having a clear place to learn about the appeal and how to take part.",
+  },
+  {
+    name: "Sample volunteer",
+    role: "DEMO — illustrative example",
+    location: "Sample content · not a real testimonial",
+    quote: "Humanitarian support is about treating people with care and dignity. I hope more people take a moment to learn about the needs of families affected by crises and find a way to help.",
+  },
+];
+
 const TestimonialsSection = () => {
   const { ref, isVisible } = useScrollReveal();
   const [testimonials, setTestimonials] = useState<Item[]>([]);
@@ -38,6 +59,9 @@ const TestimonialsSection = () => {
       active = false;
     };
   }, []);
+
+  const isDemo = testimonials.length === 0;
+  const displayedTestimonials = isDemo ? demoTestimonials : testimonials;
 
   const renderReview = (t: Item, i: number, duplicate = false) => (
     <Card
@@ -106,48 +130,40 @@ const TestimonialsSection = () => {
             Every story deserves to be heard
           </h2>
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">
-            Hear directly from people who have chosen to share their experiences with Aid Reach.
+            {isDemo
+              ? "A few illustrative examples of the kinds of experiences our community may share. These are demo messages, not real donor or beneficiary reviews."
+              : "Hear directly from people who have chosen to share their experiences with Aid Reach."}
           </p>
         </div>
 
-        {testimonials.length > 0 ? (
-          <div
-            className="testimonials-slider space-y-6"
-            role="region"
-            aria-label="Approved community testimonials moving in alternating directions"
-          >
+        <div
+          className="testimonials-slider space-y-6"
+          role="region"
+          aria-label={isDemo ? "Illustrative demo testimonials moving in alternating directions" : "Approved community testimonials moving in alternating directions"}
+        >
+          <div className="overflow-hidden">
+            <div className="testimonials-track testimonials-track-left gap-6 py-2">
+              <div className="flex shrink-0 gap-6">
+                {displayedTestimonials.map((t, i) => renderReview(t, i))}
+              </div>
+              <div className="flex shrink-0 gap-6" aria-hidden="true">
+                {displayedTestimonials.map((t, i) => renderReview(t, i, true))}
+              </div>
+            </div>
+          </div>
+          {displayedTestimonials.length > 1 && (
             <div className="overflow-hidden">
-              <div className="testimonials-track testimonials-track-left gap-6 py-2">
+              <div className="testimonials-track testimonials-track-right gap-6 py-2">
                 <div className="flex shrink-0 gap-6">
-                  {testimonials.map((t, i) => renderReview(t, i))}
+                  {[...displayedTestimonials].reverse().map((t, i) => renderReview(t, i, true))}
                 </div>
                 <div className="flex shrink-0 gap-6" aria-hidden="true">
-                  {testimonials.map((t, i) => renderReview(t, i, true))}
+                  {[...displayedTestimonials].reverse().map((t, i) => renderReview(t, i, true))}
                 </div>
               </div>
             </div>
-            {testimonials.length > 1 && (
-              <div className="overflow-hidden">
-                <div className="testimonials-track testimonials-track-right gap-6 py-2">
-                  <div className="flex shrink-0 gap-6">
-                    {[...testimonials].reverse().map((t, i) => renderReview(t, i, true))}
-                  </div>
-                  <div className="flex shrink-0 gap-6" aria-hidden="true">
-                    {[...testimonials].reverse().map((t, i) => renderReview(t, i, true))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="mx-auto max-w-2xl rounded-2xl border border-dashed border-border bg-card/50 px-6 py-12 text-center">
-            <HeartHandshake className="mx-auto mb-4 h-9 w-9 text-primary/60" />
-            <h3 className="mb-2 text-lg font-semibold text-foreground">Community voices are welcome</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              There are no published reviews yet. Shared experiences will appear here after they have been reviewed and approved.
-            </p>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );
