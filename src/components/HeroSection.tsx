@@ -14,7 +14,7 @@ const HeroSection = () => {
       await new Promise(resolve => setTimeout(resolve, 1500));
       toast({
         title: "Starting Donation Process",
-        description: "Taking you to the crypto donation section.",
+        description: "Taking you to the donation options.",
       });
       document.getElementById('donate')?.scrollIntoView({ behavior: 'smooth' });
     });
@@ -25,7 +25,7 @@ const HeroSection = () => {
       await new Promise(resolve => setTimeout(resolve, 1000));
       toast({
         title: "How It Works",
-        description: "Learn about our transparent blockchain donation process.",
+        description: "Explore our approach to humanitarian support and transparency.",
       });
       document.getElementById('transparency')?.scrollIntoView({ behavior: 'smooth' });
     });
@@ -50,28 +50,25 @@ const HeroSection = () => {
           <div className="text-left">
             <div className="inline-flex items-center gap-2 glass-panel text-primary px-4 py-2 rounded-full mb-6 gold-ring animate-fade-in">
               <Shield className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium tracking-wide uppercase">Verified Humanitarian Platform</span>
+              <span className="text-sm font-medium tracking-wide uppercase">Humanitarian support, delivered with care</span>
             </div>
             <h1 className="text-5xl md:text-6xl xl:text-7xl text-foreground mb-6 leading-[1.05] animate-fade-in [animation-delay:200ms]">
-              Send <span className="gold-text">Crypto Aid</span>
-              <br />
-              to Crisis Zones
+              Help Families Facing <span className="gold-text">Humanitarian Crises</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl animate-fade-in [animation-delay:400ms]">
-              Direct cryptocurrency donations to families in Gaza, Ukraine, Sudan and other crisis areas.
-              Transparent, fast, and secure humanitarian aid through blockchain technology.
+              When conflict, displacement, and disaster disrupt everyday life, families need food, safe water, medical care, and shelter. Your support helps advance relief for communities facing crisis.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mb-10 animate-fade-in [animation-delay:600ms]">
               <Button variant="hero" size="lg" className="text-lg px-8 py-6 hover-scale" onClick={handleStartDonating} loading={donateButton.isLoading} success={donateButton.isSuccess}>
-                Start Donating
+                Support Emergency Relief
                 {!donateButton.isLoading && !donateButton.isSuccess && <ArrowRight className="w-5 h-5 ml-2" />}
               </Button>
               <Button variant="outline" size="lg" className="text-lg px-8 py-6 hover-scale" onClick={handleLearnMore} loading={learnButton.isLoading} success={learnButton.isSuccess}>
-                Learn How It Works
+                How Your Support Helps
               </Button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in [animation-delay:800ms]">
-              {[{ I: Zap, t: "Instant Transfers" }, { I: Shield, t: "100% Transparent" }, { I: Globe, t: "Global Reach" }].map(({ I, t }) => (
+              {[{ I: Zap, t: "Global Giving" }, { I: Shield, t: "Clearer Reporting" }, { I: Globe, t: "Human Needs First" }].map(({ I, t }) => (
                 <div key={t} className="flex items-center gap-3 glass-panel rounded-xl p-4 tilt-3d">
                   <I className="w-5 h-5 text-accent" />
                   <span className="text-foreground font-medium text-sm">{t}</span>
@@ -96,7 +93,7 @@ const HeroSection = () => {
               </div>
               <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1 text-sm">
                 <span className="text-foreground font-medium">Relief in action</span>
-                <span className="text-muted-foreground">Gaza · Ukraine · Sudan</span>
+                <span className="text-muted-foreground">Emergency relief · Community support</span>
               </div>
             </div>
           </div>
