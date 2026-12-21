@@ -14,20 +14,20 @@ type Item = {
 
 const demoTestimonials: Item[] = [
   {
-    name: "Community supporter (example)",
-    role: "Community perspective",
+    name: "Community supporter",
+    role: "Community voice",
     location: "",
     quote: "I wanted to support families facing difficult circumstances, but I also wanted to understand how to help. The information on the site made the different ways to contribute easier to follow.",
   },
   {
-    name: "First-time donor (example)",
-    role: "Community perspective",
+    name: "First-time donor",
+    role: "Community voice",
     location: "",
     quote: "Even a small contribution can be a meaningful way to stand with people going through a hard time. I appreciate having a clear place to learn about the appeal and how to take part.",
   },
   {
-    name: "Volunteer (example)",
-    role: "Community perspective",
+    name: "Volunteer",
+    role: "Community voice",
     location: "",
     quote: "Humanitarian support is about treating people with care and dignity. I hope more people take a moment to learn about the needs of families affected by crises and find a way to help.",
   },
