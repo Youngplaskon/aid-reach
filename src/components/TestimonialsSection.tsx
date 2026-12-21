@@ -72,7 +72,7 @@ const TestimonialsSection = () => {
         }
         .testimonials-track {
           width: max-content;
-          animation: testimonials-slide-right 42s linear infinite;
+          animation: testimonials-slide-right 42s ease-in-out infinite alternate;
           will-change: transform;
         }
         .testimonials-slider:hover .testimonials-track,
@@ -104,7 +104,7 @@ const TestimonialsSection = () => {
           <div
             className="testimonials-slider"
             role="region"
-            aria-label="Community reviews sliding from left to right"
+            aria-label="Community reviews sliding continuously from right to left and back again"
           >
             <div className="testimonials-track flex w-max gap-6 py-2">
               <div className="flex gap-6" aria-label="Community reviews">
