@@ -13,6 +13,8 @@ import aidVideo from "@/assets/videos/aid-distribution.mp4.asset.json";
 
 const videos = [
   { src: aidVideo.url, poster: aidDistribution, title: "Bread & water for families", caption: "Volunteers hand out daily essentials." },
+  { embed: "https://player.vimeo.com/video/1255321749?title=0&byline=0&portrait=0&autopause=0", title: "Humanitarian relief", caption: "A humanitarian video shared by Aid-reach." },
+  { embed: "https://player.vimeo.com/video/1255324187?title=0&byline=0&portrait=0&autopause=0", title: "Gaza Needs Help", caption: "A message highlighting the urgent humanitarian needs in Gaza." },
 ];
 
 const photos = [
@@ -74,7 +76,21 @@ const Gallery = () => {
           <div className="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
             {videos.map((v) => (
               <figure key={v.title} className="glass-card rounded-2xl overflow-hidden border">
-                <video src={v.src} poster={v.poster} controls muted loop playsInline preload="metadata" className="w-full aspect-video object-cover bg-muted" />
+                {v.embed ? (
+                  <div className="relative w-full aspect-[9/16] bg-muted">
+                    <iframe
+                      src={v.embed}
+                      title={v.title}
+                      loading="lazy"
+                      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </div>
+                ) : (
+                  <video src={v.src} poster={v.poster} controls muted loop playsInline preload="metadata" className="w-full aspect-video object-cover bg-muted" />
+                )}
                 <figcaption className="p-5">
                   <h3 className="font-display text-xl text-foreground mb-1">{v.title}</h3>
                   <p className="text-sm text-muted-foreground">{v.caption}</p>
