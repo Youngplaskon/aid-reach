@@ -31,6 +31,72 @@ const demoTestimonials: Item[] = [
     location: "",
     quote: "Humanitarian support is about treating people with care and dignity. I hope more people take a moment to learn about the needs of families affected by crises and find a way to help.",
   },
+  {
+    name: "A caring neighbor",
+    role: "Community support",
+    location: "",
+    quote: "When families are displaced, even everyday essentials can become difficult to find. Sharing reliable information and helping where we can are small steps that matter.",
+  },
+  {
+    name: "A regular supporter",
+    role: "Community support",
+    location: "",
+    quote: "I believe compassion should reach beyond borders. Every person deserves access to food, safe water, shelter, and the chance to live with dignity.",
+  },
+  {
+    name: "A community volunteer",
+    role: "Volunteering",
+    location: "",
+    quote: "People often want to help but are unsure where to begin. Clear information about urgent needs can make it easier to take that first step.",
+  },
+  {
+    name: "A family advocate",
+    role: "Community support",
+    location: "",
+    quote: "Children and older people can be especially vulnerable during a crisis. Their needs should never be forgotten when communities come together to respond.",
+  },
+  {
+    name: "A first-time supporter",
+    role: "Giving with care",
+    location: "",
+    quote: "You do not have to make a huge contribution to show that you care. What matters is that help is offered thoughtfully and reaches people who need it.",
+  },
+  {
+    name: "A local volunteer",
+    role: "Volunteering",
+    location: "",
+    quote: "Listening to affected communities is just as important as providing supplies. People deserve to be treated with respect and to have their voices heard.",
+  },
+  {
+    name: "A humanitarian supporter",
+    role: "Community support",
+    location: "",
+    quote: "A safe place to sleep, clean drinking water, and a warm meal can make an enormous difference to a family facing uncertainty.",
+  },
+  {
+    name: "A community member",
+    role: "Community voice",
+    location: "",
+    quote: "I hope more people will look beyond the headlines and remember the individuals and families behind every humanitarian emergency.",
+  },
+  {
+    name: "A compassionate donor",
+    role: "Giving with care",
+    location: "",
+    quote: "Trust and transparency matter when asking people to give. It is important to explain the needs clearly and be honest about what support can achieve.",
+  },
+  {
+    name: "A relief volunteer",
+    role: "Volunteering",
+    location: "",
+    quote: "Recovery takes time. Alongside urgent assistance, families need continued care, stability, and the opportunity to rebuild their lives.",
+  },
+  {
+    name: "A supporter for children",
+    role: "Community support",
+    location: "",
+    quote: "Every child should have the chance to feel safe, learn, and grow. Supporting families in difficult times helps protect that hope.",
+  },
 ];
 
 const TestimonialsSection = () => {
@@ -139,7 +205,7 @@ const TestimonialsSection = () => {
         <div
           className="testimonials-slider space-y-6"
           role="region"
-          aria-label={isDemo ? "Illustrative example testimonials moving in alternating directions" : "Approved community testimonials moving in alternating directions"}
+          aria-label={isDemo ? "Illustrative sample testimonials moving in alternating directions" : "Approved community testimonials moving in alternating directions"}
         >
           <div className="overflow-hidden">
             <div className="testimonials-track testimonials-track-left gap-6 py-2">
