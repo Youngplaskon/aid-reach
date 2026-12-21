@@ -75,16 +75,15 @@ const HeroSection = () => {
           <div className="relative mx-auto w-full max-w-[610px] [perspective:1400px]">
             <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-primary/25 via-accent/20 to-transparent blur-3xl" aria-hidden="true" />
             <div className="hero-video-3d relative rounded-[2rem] border border-white/30 bg-card/70 p-3 sm:p-4 backdrop-blur-xl shadow-2xl">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.45rem] bg-secondary">
-                <img src={heroImage} alt="Hands joined in a gesture of care and solidarity" className="absolute inset-0 w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
-                <div className="absolute top-5 left-5 rounded-full bg-white/15 border border-white/30 text-white backdrop-blur-md px-3 py-1.5 text-xs font-semibold tracking-wide">
-                  A shared commitment to humanity
-                </div>
-                <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <p className="text-xs uppercase tracking-[0.22em] text-white/75 mb-2">Aid Reach Foundation</p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight max-w-sm">Help meet the needs that matter most.</h2>
-                </div>
+              <div className="relative w-full aspect-video overflow-hidden rounded-[1.45rem] bg-secondary">
+                <iframe
+                  title="Aid Reach humanitarian relief video"
+                  src="https://player.vimeo.com/video/1120355981?h=db77c8556c&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full border-0"
+                />
               </div>
               <div className="grid grid-cols-4 gap-2 p-2 sm:p-3">
                 {[
