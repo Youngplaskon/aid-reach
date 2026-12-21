@@ -211,10 +211,6 @@ const Donation = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 pt-12">
-        <div className="max-w-3xl mx-auto mb-12"><CryptoWalletPanel /></div>
-      </div>
-
       <div className="container mx-auto px-4 pb-16">
         {loading ? (
           <p className="text-muted-foreground text-center py-12">Loading crisis areas...</p>
@@ -293,13 +289,14 @@ const Donation = () => {
       </div>
 
       <Dialog open={!!activeCrisis} onOpenChange={(open) => !open && setActiveCrisis(null)}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Donate to {activeCrisis?.name}</DialogTitle>
             <DialogDescription>Your gift is recorded to your donor account so you can follow it from pledge to delivery.</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
+            <CryptoWalletPanel />
             <div className="space-y-3">
               <Label>Amount</Label>
               <div className="flex flex-wrap gap-2">
@@ -365,7 +362,7 @@ const Donation = () => {
 
             <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3 h-3" />
-              Send your crypto to the wallet shown on the home page.
+              Open the wallet section above to reveal the address and QR code before sending.
             </p>
           </div>
         </DialogContent>
