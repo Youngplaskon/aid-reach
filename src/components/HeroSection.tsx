@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Shield, Zap, Globe } from "lucide-react";
+import { ArrowRight, ShieldCheck, Globe2, HeartHandshake, Droplets, Utensils, Stethoscope, House } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useAnimatedButton } from "@/hooks/useAnimatedButton";
 import heroImage from "@/assets/hero-hands.jpg";
@@ -11,99 +11,110 @@ const HeroSection = () => {
 
   const handleStartDonating = async () => {
     await donateButton.handleClick(async () => {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      toast({
-        title: "Starting Donation Process",
-        description: "Taking you to the donation options.",
-      });
-      document.getElementById('donate')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("donate")?.scrollIntoView({ behavior: "smooth" });
+      toast({ title: "Support humanitarian relief", description: "Choose a donation option and review the details before contributing." });
     });
   };
 
   const handleLearnMore = async () => {
     await learnButton.handleClick(async () => {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      toast({
-        title: "How It Works",
-        description: "Explore our approach to humanitarian support and transparency.",
-      });
-      document.getElementById('transparency')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById("transparency")?.scrollIntoView({ behavior: "smooth" });
+      toast({ title: "Our accountability approach", description: "See how Aid Reach communicates relief priorities and available reporting." });
     });
   };
+
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden depth-3d grain">
-      {/* Background Image with layered depth overlays */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Helping hands reaching out in solidarity"
-          className="w-full h-full object-cover scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/80 to-background/70" />
+    <section id="home" className="relative min-h-[92vh] flex items-center overflow-hidden depth-3d grain bg-background">
+      <div className="absolute inset-0" aria-hidden="true">
+        <img src={heroImage} alt="" className="w-full h-full object-cover opacity-25 scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/75" />
         <div className="absolute inset-0 mesh-bg" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      {/* Hero Content */}
       <div className="relative z-10 container mx-auto px-4 pt-32 pb-20">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-left">
-            <div className="inline-flex items-center gap-2 glass-panel text-primary px-4 py-2 rounded-full mb-6 gold-ring animate-fade-in">
-              <Shield className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium tracking-wide uppercase">Humanitarian support, delivered with care</span>
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.02fr_.98fr] gap-14 items-center">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 backdrop-blur-md px-4 py-2 mb-7 shadow-sm">
+              <HeartHandshake className="w-4 h-4 text-primary" />
+              <span className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-foreground">Humanity first · Relief with dignity</span>
             </div>
-            <h1 className="text-5xl md:text-6xl xl:text-7xl text-foreground mb-6 leading-[1.05] animate-fade-in [animation-delay:200ms]">
-              Help Families Facing <span className="gold-text">Humanitarian Crises</span>
+
+            <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-bold text-foreground leading-[1.02] tracking-tight mb-7">
+              When life is disrupted, <span className="gold-text">compassion can reach further.</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-xl animate-fade-in [animation-delay:400ms]">
-              When conflict, displacement, and disaster disrupt everyday life, families need food, safe water, medical care, and shelter. Your support helps advance relief for communities facing crisis.
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-9 max-w-xl">
+              Aid Reach connects people who want to help with humanitarian priorities facing families affected by conflict, displacement, and disaster — from essential food and clean water to medical care and safe shelter.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 mb-10 animate-fade-in [animation-delay:600ms]">
-              <Button variant="hero" size="lg" className="text-lg px-8 py-6 hover-scale" onClick={handleStartDonating} loading={donateButton.isLoading} success={donateButton.isSuccess}>
-                Support Emergency Relief
+
+            <div className="flex flex-col sm:flex-row gap-4 mb-9">
+              <Button variant="hero" size="lg" className="text-base sm:text-lg px-8 py-6 shadow-hope" onClick={handleStartDonating} loading={donateButton.isLoading} success={donateButton.isSuccess}>
+                Support emergency relief
                 {!donateButton.isLoading && !donateButton.isSuccess && <ArrowRight className="w-5 h-5 ml-2" />}
               </Button>
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6 hover-scale" onClick={handleLearnMore} loading={learnButton.isLoading} success={learnButton.isSuccess}>
-                How Your Support Helps
+              <Button variant="outline" size="lg" className="text-base sm:text-lg px-8 py-6 bg-background/60 backdrop-blur" onClick={handleLearnMore} loading={learnButton.isLoading} success={learnButton.isSuccess}>
+                Our accountability approach
               </Button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 animate-fade-in [animation-delay:800ms]">
-              {[{ I: Zap, t: "Global Giving" }, { I: Shield, t: "Clearer Reporting" }, { I: Globe, t: "Human Needs First" }].map(({ I, t }) => (
-                <div key={t} className="flex items-center gap-3 glass-panel rounded-xl p-4 tilt-3d">
-                  <I className="w-5 h-5 text-accent" />
-                  <span className="text-foreground font-medium text-sm">{t}</span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+              {[
+                { icon: ShieldCheck, title: "Clear information", note: "Know what you support" },
+                { icon: Globe2, title: "Human needs first", note: "Dignity in every response" },
+                { icon: HeartHandshake, title: "Shared compassion", note: "People helping people" },
+              ].map(({ icon: Icon, title, note }) => (
+                <div key={title} className="rounded-2xl border border-border/70 bg-card/75 backdrop-blur-md p-4 shadow-sm">
+                  <Icon className="w-5 h-5 text-primary mb-3" />
+                  <p className="font-semibold text-sm text-foreground">{title}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{note}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Video */}
-          <div className="relative animate-fade-in [animation-delay:400ms] [perspective:1600px]">
-            <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-accent/30 via-primary/20 to-transparent blur-3xl" aria-hidden />
-            <div className="hero-video-3d relative glass-panel gold-ring rounded-3xl p-3 shadow-2xl">
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-secondary">
-                <iframe
-                  title="Aid Reach relief video"
-                  src="https://player.vimeo.com/video/1120355981?h=db77c8556c&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  allowFullScreen
-                  className="absolute inset-0 w-full h-full border-0"
-                />
+          <div className="relative mx-auto w-full max-w-[610px] [perspective:1400px]">
+            <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-primary/25 via-accent/20 to-transparent blur-3xl" aria-hidden="true" />
+            <div className="hero-video-3d relative rounded-[2rem] border border-white/30 bg-card/70 p-3 sm:p-4 backdrop-blur-xl shadow-2xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.45rem] bg-secondary">
+                <img src={heroImage} alt="Hands joined in a gesture of care and solidarity" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
+                <div className="absolute top-5 left-5 rounded-full bg-white/15 border border-white/30 text-white backdrop-blur-md px-3 py-1.5 text-xs font-semibold tracking-wide">
+                  A shared commitment to humanity
+                </div>
+                <div className="absolute bottom-6 left-6 right-6 text-white">
+                  <p className="text-xs uppercase tracking-[0.22em] text-white/75 mb-2">Aid Reach Foundation</p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold leading-tight max-w-sm">Help meet the needs that matter most.</h2>
+                </div>
               </div>
-              <div className="flex items-center justify-between gap-2 px-3 pt-3 pb-1 text-sm">
-                <span className="text-foreground font-medium">Relief in action</span>
-                <span className="text-muted-foreground">Emergency relief · Community support</span>
+              <div className="grid grid-cols-4 gap-2 p-2 sm:p-3">
+                {[
+                  { icon: Utensils, label: "Food" },
+                  { icon: Droplets, label: "Water" },
+                  { icon: Stethoscope, label: "Health" },
+                  { icon: House, label: "Shelter" },
+                ].map(({ icon: Icon, label }) => (
+                  <div key={label} className="flex flex-col items-center gap-2 rounded-xl bg-background/80 py-3 text-center">
+                    <Icon className="w-5 h-5 text-primary" />
+                    <span className="text-[11px] sm:text-xs font-semibold text-foreground">{label}</span>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            <div className="absolute -left-5 sm:-left-9 top-[22%] hidden sm:flex items-center gap-3 rounded-2xl border border-white/50 bg-card/90 backdrop-blur-xl p-3 shadow-xl animate-float">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center"><HeartHandshake className="w-5 h-5 text-primary" /></div>
+              <div><p className="text-xs font-bold text-foreground">Care in action</p><p className="text-[11px] text-muted-foreground">People before numbers</p></div>
+            </div>
+            <div className="absolute -right-3 sm:-right-6 bottom-[18%] hidden sm:flex items-center gap-2 rounded-2xl border border-white/50 bg-card/90 backdrop-blur-xl px-4 py-3 shadow-xl [animation-delay:1.5s] animate-float">
+              <ShieldCheck className="w-5 h-5 text-primary" />
+              <span className="text-xs font-semibold text-foreground">Accountability matters</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Floating depth orbs */}
-      <div className="absolute top-24 left-10 w-28 h-28 bg-accent/25 rounded-full blur-2xl animate-float" />
-      <div className="absolute bottom-24 right-16 w-40 h-40 bg-primary/25 rounded-full blur-3xl animate-float [animation-delay:1.5s]" />
-      <div className="absolute top-1/2 left-1/3 w-20 h-20 bg-gold-light/25 rounded-full blur-2xl animate-float [animation-delay:3s]" />
+      <div className="absolute top-28 right-[8%] w-40 h-40 rounded-full bg-primary/15 blur-3xl animate-float" aria-hidden="true" />
+      <div className="absolute bottom-20 left-[4%] w-48 h-48 rounded-full bg-accent/15 blur-3xl animate-float [animation-delay:2s]" aria-hidden="true" />
     </section>
   );
 };
