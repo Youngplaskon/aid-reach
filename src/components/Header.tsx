@@ -68,7 +68,7 @@ const Header = () => {
             <div>
               <h1 className="font-display text-2xl text-foreground tracking-tight">Aid <span className="gold-text">Reach</span></h1>
               <p className="text-xs text-muted-foreground font-medium hidden sm:block">
-                Verified Humanitarian Platform
+                Humanitarian relief and community support
               </p>
             </div>
           </a>
