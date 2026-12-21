@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import DonorIdentityFields, { emptyIdentity, identityPayload, type DonorIdentity } from "@/components/DonorIdentityFields";
+import CryptoWalletPanel from "@/components/CryptoWalletPanel";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -210,7 +211,11 @@ const Donation = () => {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 pt-12">
+        <div className="max-w-3xl mx-auto mb-12"><CryptoWalletPanel /></div>
+      </div>
+
+      <div className="container mx-auto px-4 pb-16">
         {loading ? (
           <p className="text-muted-foreground text-center py-12">Loading crisis areas...</p>
         ) : (
