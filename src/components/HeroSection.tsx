@@ -19,7 +19,7 @@ const HeroSection = () => {
   const handleLearnMore = async () => {
     await learnButton.handleClick(async () => {
       document.getElementById("transparency")?.scrollIntoView({ behavior: "smooth" });
-      toast({ title: "Our accountability approach", description: "See how Aid Reach communicates relief priorities and available reporting." });
+      toast({ title: "Our approach", description: "See how Aid Reach communicates relief priorities and available reporting." });
     });
   };
 
@@ -37,19 +37,19 @@ const HeroSection = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/80 backdrop-blur-md px-4 py-2 mb-7 shadow-sm">
               <HeartHandshake className="w-4 h-4 text-primary" />
-              <span className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-foreground">Humanity first · Relief with dignity</span>
+              <span className="text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-foreground">Humanity first</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold text-foreground leading-[1.02] tracking-tight mb-7">
-              When life is disrupted, <span className="gold-text">compassion can reach further.</span>
+              <span className="gold-text">Together,</span> we can help.
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-9 max-w-xl">
-              Aid Reach connects people who want to help with humanitarian priorities facing families affected by conflict, displacement, and disaster — from essential food and clean water to medical care and safe shelter.
+              Your support can help families affected by conflict and disaster access food, clean water, medical care, and shelter.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-9">
               <Button variant="hero" size="lg" className="text-base sm:text-lg px-8 py-6 shadow-hope" onClick={handleStartDonating} loading={donateButton.isLoading} success={donateButton.isSuccess}>
-                Support emergency relief
+                Donate now
                 {!donateButton.isLoading && !donateButton.isSuccess && <ArrowRight className="w-5 h-5 ml-2" />}
               </Button>
               <Button variant="outline" size="lg" className="text-base sm:text-lg px-8 py-6 bg-background/60 backdrop-blur" onClick={handleLearnMore} loading={learnButton.isLoading} success={learnButton.isSuccess}>
