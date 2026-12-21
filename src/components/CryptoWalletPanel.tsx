@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, QrCode, Wallet } from "lucide-react";
+import { Copy, Eye, EyeOff, QrCode, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -16,6 +16,7 @@ export const walletAddresses = {
 const CryptoWalletPanel = () => {
   const { toast } = useToast();
   const [selected, setSelected] = useState<keyof typeof walletAddresses>("bitcoin");
+  const [revealed, setRevealed] = useState(false);
   const wallet = walletAddresses[selected];
   const copyAddress = async () => {
     try {
@@ -35,7 +36,7 @@ const CryptoWalletPanel = () => {
       <CardContent className="p-5 space-y-4">
         <div className="space-y-2">
           <label className="text-sm font-medium">Cryptocurrency</label>
-          <Select value={selected} onValueChange={(value) => setSelected(value as keyof typeof walletAddresses)}>
+          <Select value={selected} onValueChange={(value) => { setSelected(value as keyof typeof walletAddresses); setRevealed(false); }}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               {Object.entries(walletAddresses).map(([key, item]) => <SelectItem key={key} value={key}>{item.name}</SelectItem>)}
@@ -47,13 +48,19 @@ const CryptoWalletPanel = () => {
             <span className="font-semibold">{wallet.name}</span>
             <span className="text-xs rounded-full bg-primary/10 text-primary px-2 py-1">{wallet.network}</span>
           </div>
-          <p className="font-mono text-sm break-all select-all">{wallet.address}</p>
-          <Button type="button" className="w-full" onClick={copyAddress}><Copy className="w-4 h-4 mr-2" />Copy wallet address</Button>
+          {revealed ? (
+            <>
+              <p className="font-mono text-sm break-all select-all">{wallet.address}</p>
+              <Button type="button" className="w-full" onClick={copyAddress}><Copy className="w-4 h-4 mr-2" />Copy wallet address</Button>
+            </>
+          ) : (
+            <Button type="button" variant="outline" className="w-full" onClick={() => setRevealed(true)}><Eye className="w-4 h-4 mr-2" />View wallet address</Button>
+          )}
         </div>
-        <div className="flex flex-col items-center gap-2 rounded-xl border border-border p-4">
+        {revealed && <div className="flex flex-col items-center gap-2 rounded-xl border border-border p-4">
           <img src={`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(wallet.address)}`} alt={`${wallet.name} donation QR code`} className="w-44 h-44 rounded-md bg-white p-2" />
           <p className="text-xs text-muted-foreground flex items-center gap-1"><QrCode className="w-3 h-3" />Scan to copy the receiving address</p>
-        </div>
+        </div>}
         <p className="text-xs text-muted-foreground">Send only {wallet.name} using the {wallet.network} network. Sending through a different network may result in permanent loss. Always verify the address before confirming your transfer.</p>
       </CardContent>
     </Card>
