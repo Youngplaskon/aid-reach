@@ -26,8 +26,8 @@ const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-[92vh] flex items-center overflow-hidden depth-3d grain bg-background">
       <div className="absolute inset-0" aria-hidden="true">
-        <img src={heroImage} alt="" className="w-full h-full object-cover opacity-25 scale-105" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/75" />
+        <img src={heroImage} alt="" className="w-full h-full object-cover opacity-45 scale-105" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/75 to-background/55" />
         <div className="absolute inset-0 mesh-bg" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
