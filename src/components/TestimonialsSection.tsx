@@ -14,21 +14,21 @@ type Item = {
 
 const demoTestimonials: Item[] = [
   {
-    name: "Sample community supporter",
-    role: "DEMO — illustrative example",
-    location: "Sample content · not a real testimonial",
+    name: "Community supporter (example)",
+    role: "Community perspective",
+    location: "",
     quote: "I wanted to support families facing difficult circumstances, but I also wanted to understand how to help. The information on the site made the different ways to contribute easier to follow.",
   },
   {
-    name: "Sample first-time donor",
-    role: "DEMO — illustrative example",
-    location: "Sample content · not a real testimonial",
+    name: "First-time donor (example)",
+    role: "Community perspective",
+    location: "",
     quote: "Even a small contribution can be a meaningful way to stand with people going through a hard time. I appreciate having a clear place to learn about the appeal and how to take part.",
   },
   {
-    name: "Sample volunteer",
-    role: "DEMO — illustrative example",
-    location: "Sample content · not a real testimonial",
+    name: "Volunteer (example)",
+    role: "Community perspective",
+    location: "",
     quote: "Humanitarian support is about treating people with care and dignity. I hope more people take a moment to learn about the needs of families affected by crises and find a way to help.",
   },
 ];
@@ -131,7 +131,7 @@ const TestimonialsSection = () => {
           </h2>
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">
             {isDemo
-              ? "A few illustrative examples of the kinds of experiences our community may share. These are demo messages, not real donor or beneficiary reviews."
+              ? "These illustrative examples show the kinds of experiences community members may share. They are not actual donor or beneficiary reviews."
               : "Hear directly from people who have chosen to share their experiences with Aid Reach."}
           </p>
         </div>
@@ -139,7 +139,7 @@ const TestimonialsSection = () => {
         <div
           className="testimonials-slider space-y-6"
           role="region"
-          aria-label={isDemo ? "Illustrative demo testimonials moving in alternating directions" : "Approved community testimonials moving in alternating directions"}
+          aria-label={isDemo ? "Illustrative example testimonials moving in alternating directions" : "Approved community testimonials moving in alternating directions"}
         >
           <div className="overflow-hidden">
             <div className="testimonials-track testimonials-track-left gap-6 py-2">
