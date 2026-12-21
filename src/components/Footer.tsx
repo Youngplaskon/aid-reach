@@ -61,7 +61,7 @@ const Footer = () => {
             </div>
             <p className="text-secondary-foreground/80 text-sm leading-relaxed">
               Bridging the gap between cryptocurrency and humanitarian aid. 
-              Every donation creates immediate impact for families in crisis.
+              Your support can help strengthen relief efforts for families and communities facing crisis.
             </p>
           </div>
 
@@ -148,7 +148,7 @@ const Footer = () => {
         {/* Donation Addresses */}
         <div className="border-t border-secondary-foreground/20 mt-12 pt-8">
           <div className="text-center mb-6">
-            <h4 className="font-semibold text-secondary-foreground mb-4">Verified Donation Addresses</h4>
+            <h4 className="font-semibold text-secondary-foreground mb-4">Crypto Donation Addresses</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto text-sm">
               {walletList.map((crypto) => (
                 <Dialog
@@ -211,7 +211,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-secondary-foreground/20 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-sm text-secondary-foreground/70">
-            © {new Date().getFullYear()} Aid Reach. All rights reserved. Built for humanitarian impact.
+            © {new Date().getFullYear()} Aid Reach. All rights reserved. Supporting humanitarian relief with dignity and care.
           </div>
           <div className="flex gap-4 text-sm text-secondary-foreground/70">
             <a href="#privacy" className="hover:text-secondary-foreground transition-colors">Privacy Policy</a>
